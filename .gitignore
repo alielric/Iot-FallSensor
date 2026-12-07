@@ -1,0 +1,13 @@
+# Gizli bilgiler (broker şifresi, Telegram token) — ASLA GitHub'a gitmesin
+.env
+
+# SQLite veritabanı dosyaları (ölçüm kayıtları)
+*.db
+
+# Python'un ürettiği dosyalar
+__pycache__/
+*.pyc
+.venv/
+
+# Geçici gizli bilgi dosyası
+env_bilgileri.txt
