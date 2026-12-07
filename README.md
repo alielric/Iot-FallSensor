@@ -76,6 +76,11 @@ Python tarafı doğrudan MQTT/TCP kullanır (`:8883`). Broker iki tarafı da ayn
 2. **Çarpma:** en geç **1 sn** içinde `|a| > 2.5g`
 3. **Hareketsizlik:** ardından **2 sn** boyunca `|a| = 1g ± 0.3`
 
+Hareketsizliğin çarpmadan sonraki **5 sn** içinde başlaması gerekir. Başladıysa, 2 saniyesini
+tamamlaması beklenir. Bu ayrıntı gerçek testte ortaya çıktı: yatağa düşen telefon iki kez sekti ve yatak
+~3.8 sn sallandı. İlk sürüm bu yüzden düşmeyi kaçırıyordu. Bu kayıt artık `test_detector.py` içinde bir
+test olarak duruyor (`test_real_bed_fall_with_bounces`).
+
 Aynı düşme için tekrar alarm verilmemesi için **10 sn cooldown** var. Eşiklerin hepsi
 `app/detector.py` dosyasının başında sabit olarak tanımlı. Kural küçük bir durum makinesi olarak
 yazıldı: `IDLE → FREE_FALL → IMPACT → (DÜŞME) → IDLE`.

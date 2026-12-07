@@ -59,6 +59,9 @@ def on_connect(client, userdata, flags, reason_code, properties):
 
 def on_disconnect(client, userdata, flags, reason_code, properties):
     log(f"[MQTT] Bağlantı koptu ({reason_code}), yeniden denenecek...")
+    # Broker aynı client_id ile ikinci bir bağlantı gelince öncekini atar.
+    # İki main.py aynı anda çalışırsa birbirlerini sürekli düşürürler.
+    log("[MQTT] (Sürekli kopuyorsa: başka bir pencerede de main.py çalışıyor olabilir, birini kapat.)")
 
 
 def on_message(client, userdata, msg):

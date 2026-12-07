@@ -22,7 +22,8 @@ STILL_TOLERANCE_G = 0.3   # |a| 1g ± bu değer içindeyse "hareketsiz" say
 # --- Süreler (milisaniye) ---
 IMPACT_WINDOW_MS = 1000   # serbest düşüşten sonra çarpma en geç bu kadar sürede gelmeli
 STILL_DURATION_MS = 2000  # çarpmadan sonra bu kadar süre kesintisiz hareketsiz kalmalı
-STILL_TIMEOUT_MS = 5000   # çarpmadan sonra bu süre içinde hareketsizlik olmazsa vazgeç
+STILL_TIMEOUT_MS = 5000   # çarpmadan sonra hareketsizlik bu süre içinde BAŞLAMAZSA vazgeç
+                          # (yatağa düşen telefon sekip sallanabiliyor; başladıysa bitmesini bekleriz)
 COOLDOWN_MS = 10000       # bir alarmdan sonra bu süre boyunca yeni alarm verme
 
 # --- Durumlar ---
@@ -91,8 +92,10 @@ class FallDetector:
                 # Hâlâ hareket var (sekme, biri telefonu aldı...) → sayacı sıfırla
                 self.still_since = None
 
-            if self.state == IMPACT and t - self.impact_time > STILL_TIMEOUT_MS:
-                # Çarpmadan sonra uzun süre hareketsizlik olmadı → düşme değil
+            # Zaman aşımı: çarpmadan 5 sn sonra hâlâ hareket varsa → düşme değil.
+            # Ama şu an hareketsizlik sayılıyorsa (still_since dolu) kesmiyoruz;
+            # sekmelerden sonra geç başlayan hareketsizliğin 2 saniyesini tamamlamasına izin veriyoruz.
+            if self.still_since is None and t - self.impact_time > STILL_TIMEOUT_MS:
                 self.state = IDLE
 
         return None
