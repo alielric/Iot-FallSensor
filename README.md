@@ -1,8 +1,8 @@
-# iPhone ile Düşme Algılama — "Close the Loop" IoT Projesi
+# Telefon ile Düşme Algılama — "Close the Loop" IoT Projesi
 
 İstanbul Üniversitesi · CMPE4638 Introduction to Internet of Things · Dönem Projesi
 
-iPhone'un ivmeölçeri veriyi **MQTT** ile gönderir. Laptopta çalışan Python uygulaması bu veriyi
+Telefonun ivmeölçeri veriyi **MQTT** ile gönderir. Laptopta çalışan Python uygulaması bu veriyi
 **SQLite**'a kaydeder ve bir **düşme kuralı** uygular. Düşme algılanınca sistem, araya insan girmeden,
 **Telegram bildirimi** gönderir ve **alarm topic'ine** yayın yapar. Telefondaki sayfa da bu alarmı
 ekranda gösterir.
@@ -11,7 +11,7 @@ ekranda gösterir.
 
 ```mermaid
 flowchart LR
-    A["📱 iPhone Safari<br/>docs/index.html<br/>ivmeölçer (x, y, z)"]
+    A["📱 Telefon tarayıcısı<br/>docs/index.html<br/>ivmeölçer (x, y, z)"]
     B["☁️ HiveMQ Cloud<br/>MQTT broker"]
     C["💻 Python uygulaması<br/>app/main.py"]
     D[("SQLite<br/>falls.db")]
@@ -27,7 +27,7 @@ flowchart LR
 
 | Parça | Görev |
 |---|---|
-| `docs/index.html` | iPhone'da açılır (GitHub Pages). Sensörü okur, 20 Hz'de broker'a gönderir, alarmları gösterir. |
+| `docs/index.html` | Telefon tarayıcısında açılır (GitHub Pages). Sensörü okur, 20 Hz'de broker'a gönderir, alarmları gösterir. |
 | HiveMQ Cloud | Ücretsiz MQTT broker. Kendi kullanıcı adım/şifremle, sadece TLS ile erişilir. |
 | `app/main.py` | Broker'a bağlanır, ölçümleri alır, kaydeder, kuralı çalıştırır, eylemleri yapar. |
 | `app/detector.py` | Düşme kuralı (MQTT/DB'den bağımsız, tek başına test edilebilir). |
@@ -85,7 +85,7 @@ Aynı düşme için tekrar alarm verilmemesi için **10 sn cooldown** var. Eşik
 `app/detector.py` dosyasının başında sabit olarak tanımlı. Kural küçük bir durum makinesi olarak
 yazıldı: `IDLE → FREE_FALL → IMPACT → (DÜŞME) → IDLE`.
 
-**Telefon tarafında örnekleme:** iPhone saniyede yaklaşık 60 ölçüm üretir, sayfa 20 tane gönderir.
+**Telefon tarafında örnekleme:** Telefon saniyede yaklaşık 60 ölçüm üretir, sayfa 20 tane gönderir.
 Çarpma tepesi çok kısa sürdüğü (10–50 ms) için her 50 ms'lik pencerede **1g'den en uzak** ölçüm
 gönderilir. Böylece tepe kaybolmaz.
 
@@ -118,7 +118,7 @@ copy .env.example .env      # sonra .env içini doldur
 
 ### 3. Web sayfası
 Repo ayarlarında **Settings → Pages → Branch: `main`, klasör: `/docs`** seçilir. Sayfa
-`https://<kullanici>.github.io/<repo>/` adresinde yayınlanır. iOS sensör izni HTTPS gerektirdiği için
+`https://<kullanici>.github.io/<repo>/` adresinde yayınlanır. Tarayıcı sensör iznini yalnızca HTTPS sayfada verdiği için
 GitHub Pages kullanılıyor.
 
 ## Çalıştırma
@@ -129,7 +129,7 @@ cd app
 ..\.venv\Scripts\python main.py             # uygulamayı başlat (açık kalsın)
 ```
 
-**Telefonla:** iPhone Safari'de sayfayı aç, broker adresi, kullanıcı adı, şifre ve öneki gir, sonra
+**Telefonla:** Telefonun tarayıcısında sayfayı aç, broker adresi, kullanıcı adı, şifre ve öneki gir, sonra
 **Başlat**'a bas ve sensör iznini ver. Telefonu yumuşak bir yüzeye (yatak, minder) düşür.
 
 **Telefonsuz (ikinci terminalde):**
@@ -142,7 +142,7 @@ cd app
 Kayıtlara bakmak için: `sqlite3 app\falls.db "SELECT * FROM events;"` (ya da DB Browser for SQLite).
 
 ## Bilinen sınırlamalar
-- Ekran kilitlenince Safari sensör verisini durdurur. Sayfa, destekleyen iOS sürümlerinde Wake Lock ile
+- Ekran kilitlenince tarayıcı sensör verisini durdurur. Sayfa, destekleyen tarayıcılarda Wake Lock ile
   ekranı açık tutmaya çalışır.
 - Python uygulaması laptopta çalışıyor. Laptop kapalıyken alarm üretilmez.
 - Kural basit bir eşik kuralıdır. Telefonun gerçekten bir insanla birlikte mi düştüğünü ayırt edemez.

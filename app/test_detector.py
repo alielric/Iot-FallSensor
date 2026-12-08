@@ -51,7 +51,7 @@ def run_timed(pairs):
     return events
 
 
-# iPhone'dan GERÇEK kayıt (falls.db'den alındı): telefon yatağa düşürüldü.
+# Telefondan GERÇEK kayıt (falls.db'den alındı): telefon yatağa düşürüldü.
 # (zaman_ms, |a| g) — 1000 ms'de çarpma (36g), sonra iki sekme (+0.3 sn, +1.25 sn),
 # yatak ~3.8 sn sallanıyor, ardından telefon tamamen duruyor (0.99g).
 REAL_BED_FALL = [
@@ -98,7 +98,7 @@ def test_fall_is_detected():
 
 
 def test_real_bed_fall_with_bounces():
-    # Gerçek iPhone kaydı: sekmeler yüzünden hareketsizlik ancak çarpmadan ~3.8 sn sonra
+    # Gerçek telefon kaydı: sekmeler yüzünden hareketsizlik ancak çarpmadan ~3.8 sn sonra
     # başlıyor. Eski kural 5. saniyede vazgeçtiği için bu düşmeyi kaçırıyordu.
     events = run_timed(REAL_BED_FALL)
     assert len(events) == 1, events

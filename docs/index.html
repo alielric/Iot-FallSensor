@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Düşme Algılama — iPhone Sensörü</title>
+<title>Düşme Algılama — Telefon Sensörü</title>
 <!-- mqtt.js: tarayıcıda MQTT konuşmayı sağlayan kütüphane (WebSocket üzerinden).
      Sürüm sabit: yeni bir sürüm çıksa bile sayfa test ettiğimiz sürümle çalışır. -->
 <script src="https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js"></script>
@@ -28,7 +28,7 @@
 <h1>📱 Düşme Algılama — Sensör Sayfası</h1>
 
 <div class="card warn">
-  ⚠️ Ekran kilitlenirse Safari sensör verisini durdurur. Test boyunca ekranı açık tut
+  ⚠️ Ekran kilitlenirse tarayıcı sensör verisini durdurur. Test boyunca ekranı açık tut
   ve sayfayı ön planda bırak.
 </div>
 
@@ -152,7 +152,7 @@ function showAlert(payload) {
   $("alertBox").style.display = "block";
 }
 
-// ---------------- Ekranı açık tutma (destekleyen iOS sürümlerinde) ----------------
+// ---------------- Ekranı açık tutma (destekleyen tarayıcılarda) ----------------
 async function keepScreenOn() {
   try {
     if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
@@ -174,7 +174,8 @@ async function start() {
     return;
   }
 
-  // 1) iOS'ta sensör izni: SADECE kullanıcı tıklamasıyla istenebilir, o yüzden buradayız.
+  // 1) Sensör izni: bazı telefon tarayıcıları bunu SADECE kullanıcı tıklamasıyla istemeye izin verir,
+  //    o yüzden izni burada, Başlat düğmesine basılınca istiyoruz.
   if (typeof DeviceMotionEvent !== "undefined" &&
       typeof DeviceMotionEvent.requestPermission === "function") {
     const permission = await DeviceMotionEvent.requestPermission();
