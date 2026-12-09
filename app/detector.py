@@ -6,9 +6,6 @@ Fikir: Telefon düşerken ivmeölçer üç aşamalı bir iz bırakır:
   2. ÇARPMA        : Yere çarptığı an |a| çok büyük bir tepe yapar.
   3. HAREKETSİZLİK : Sonra yerde yatar, |a| yine ~1g olur ve sabit kalır.
 Bu üç aşama SIRAYLA ve belirli süreler içinde olursa "DÜŞME" deriz.
-
-Bu dosya MQTT'den, veritabanından, Telegram'dan habersizdir. Sadece sayıları alır,
-karar verir. Böylece tek başına test edilebilir (bkz. test_detector.py).
 """
 
 import math
