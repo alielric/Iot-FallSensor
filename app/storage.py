@@ -1,6 +1,6 @@
 """
-SQLite ile veri saklama. SQLite, tek bir dosyada duran bir veritabanıdır;
-sunucu kurmak gerekmez ve Python'un standart kütüphanesinde gelir.
+SQLite ile veri saklama
+
 
 İki tablo var:
   readings : telefondan gelen her ölçüm  (t, x, y, z, magnitude)
