@@ -1,11 +1,4 @@
-"""
-Ana uygulama. Akış:
-  1. .env'den gizli bilgileri oku
-  2. HiveMQ Cloud broker'ına TLS ile (port 8883) kendi kullanıcı adı/şifremle bağlan
-  3. <prefix>/phone/accel topic'ine abone ol
-  4. Gelen her ölçümü: SQLite'a yaz → düşme kuralına ver
-  5. Düşme olursa: olayı DB'ye yaz + Telegram mesajı at + <prefix>/phone/alert topic'ine publish et
-"""
+
 
 import json
 import os
