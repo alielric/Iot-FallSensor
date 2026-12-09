@@ -5,8 +5,6 @@ Ana uygulama. Akış:
   3. <prefix>/phone/accel topic'ine abone ol
   4. Gelen her ölçümü: SQLite'a yaz → düşme kuralına ver
   5. Düşme olursa: olayı DB'ye yaz + Telegram mesajı at + <prefix>/phone/alert topic'ine publish et
-
-Çalıştırma (app klasöründeyken):  ..\\.venv\\Scripts\\python main.py
 """
 
 import json
