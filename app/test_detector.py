@@ -1,7 +1,6 @@
 """
 detector.py için küçük testler. Sahte ivme verisiyle senaryolar üretir.
 Çalıştırma:  python test_detector.py
-(Ek kütüphane gerekmez; her test assert ile kontrol edilir.)
 """
 
 import math
