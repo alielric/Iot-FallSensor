@@ -5,9 +5,6 @@ Telefon olmadan test için sahte ivme verisi gönderir. Telefonun yaptığının
 Senaryo (~7 sn): 2 sn elde tutma → 0.3 sn serbest düşüş → çarpma → 3.5 sn yerde hareketsiz.
 Ayrıca alert topic'ine abone olur; main.py düşmeyi yakalarsa alarmı burada da görürüz.
 
-Çalıştırma (main.py başka bir terminalde çalışırken):
-  ..\\.venv\\Scripts\\python simulate.py           → içinde düşme olan veri
-  ..\\.venv\\Scripts\\python simulate.py normal    → sadece normal hareket (alarm OLMAMALI)
 """
 
 import json
