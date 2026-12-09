@@ -1,7 +1,7 @@
 """
 Telegram bildirimi. Telegram botlarına basit bir HTTPS isteğiyle mesaj gönderilebilir:
   POST https://api.telegram.org/bot<TOKEN>/sendMessage   {chat_id, text}
-Token ve chat_id .env dosyasından gelir, kodda yazmaz.
+Token ve chat_id .env dosyasından gelir
 """
 
 import requests
